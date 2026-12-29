@@ -15,6 +15,27 @@
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--ink);color:var(--paper);font-family:"DM Sans",sans-serif;overflow-x:hidden}
     a{color:inherit}
+
+    /* Full-page celebration lighting: animated lasers, moving spotlights and glitter. */
+    .club-lights{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;isolation:isolate}
+    .club-lights:before,.club-lights:after{content:"";position:absolute;inset:-35%;
+      background:conic-gradient(from 0deg at 50% 50%,transparent 0 8%,#ff4fa522 10%,transparent 15% 30%,#6c70ff26 34%,transparent 40% 57%,#28e7ff1c 62%,transparent 69% 84%,#ffc85a20 89%,transparent 94%);
+      filter:blur(22px);animation:club-rotate 22s linear infinite;mix-blend-mode:screen}
+    .club-lights:after{inset:-45%;opacity:.65;animation:club-rotate 31s linear infinite reverse;filter:blur(36px)}
+    .laser{position:absolute;width:2px;height:150vh;top:-25vh;left:var(--x);transform:rotate(var(--angle));transform-origin:top;
+      background:linear-gradient(180deg,transparent 0%,var(--laser-color) 18%,#fff 21%,var(--laser-color) 23%,transparent 72%);
+      opacity:0;filter:drop-shadow(0 0 5px var(--laser-color)) drop-shadow(0 0 15px var(--laser-color));
+      animation:laser-sweep var(--duration) ease-in-out var(--delay) infinite alternate}
+    .spotlight{position:absolute;top:-25%;left:var(--x);width:clamp(100px,18vw,260px);height:110vh;
+      background:linear-gradient(180deg,var(--spot-color),transparent 76%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
+      opacity:.1;filter:blur(18px);transform-origin:top center;animation:spot-sweep var(--duration) ease-in-out var(--delay) infinite alternate}
+    .club-glitter{position:absolute;width:3px;height:3px;left:var(--x);top:var(--y);border-radius:50%;
+      background:var(--glitter-color);box-shadow:0 0 7px 2px var(--glitter-color);opacity:0;
+      animation:glitter-pop var(--duration) ease-in-out var(--delay) infinite}
+    .hero,.details,.party,.topline,.footer{position:relative;z-index:1}
+    .hero{isolation:isolate}
+    .party{isolation:isolate}
+    .details{isolation:isolate}
     .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
     .topline{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#aaa}
     .topline b{color:var(--lime);font-weight:500}
@@ -64,7 +85,12 @@
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
     .reveal.visible{opacity:1;transform:translateY(0)}
     .confetti{position:fixed;top:-12px;width:7px;height:12px;z-index:8;pointer-events:none;animation:fall linear forwards}
+
     @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+    @keyframes club-rotate{to{transform:rotate(360deg)}}
+    @keyframes laser-sweep{0%{opacity:0;transform:rotate(calc(var(--angle) - 22deg)) translateX(-5vw)}35%{opacity:.8}100%{opacity:.08;transform:rotate(calc(var(--angle) + 22deg)) translateX(5vw)}}
+    @keyframes spot-sweep{from{transform:rotate(-24deg);opacity:.04}to{transform:rotate(24deg);opacity:.19}}
+    @keyframes glitter-pop{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.9;transform:scale(1.8)}65%{opacity:.2;transform:scale(.7)}}
     @keyframes float{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-15px) rotate(5deg)}}
     @keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.25) rotate(35deg);opacity:1}}
     @media(max-width:700px){
@@ -74,7 +100,7 @@
       .details{padding:75px 6vw}.info-grid{grid-template-columns:1fr}.info{min-height:unset;padding:23px}
       .party{padding:80px 6vw}.footer{padding:20px 6vw;flex-direction:column}
     }
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+    @media(prefers-reduced-motion:reduce){.laser,.spotlight,.club-glitter,.club-lights:before,.club-lights:after{animation:none!important;opacity:.08}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
   
     /* VIP ticket intro — the original V1 page below remains unchanged. */
     body.ticket-locked{overflow:hidden}
@@ -82,6 +108,22 @@
       radial-gradient(circle at 15% 15%,#7b7cff22,transparent 28%),
       radial-gradient(circle at 85% 85%,#ff6b9d22,transparent 30%),#101018;transition:opacity .65s ease,visibility .65s ease}
     .vip-gate.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    /* Energetic luxury-party atmosphere, layered behind the unchanged VIP ticket. */
+    .vip-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 48%,#25243a 0%,#171725 42%,#101018 78%)}
+    .vip-ticket{z-index:2}
+    .light-beam{position:absolute;top:-35%;width:28vw;height:150%;min-width:180px;opacity:.18;filter:blur(22px);transform-origin:50% 0%;mix-blend-mode:screen}
+    .beam-one{left:8%;background:linear-gradient(180deg,#e8c77b88,transparent 72%);transform:rotate(28deg);animation:beam-sweep-one 8s ease-in-out infinite alternate}
+    .beam-two{right:9%;background:linear-gradient(180deg,#9d8cff88,transparent 72%);transform:rotate(-32deg);animation:beam-sweep-two 9s ease-in-out infinite alternate}
+    .beam-three{left:42%;width:18vw;background:linear-gradient(180deg,#f3a6b788,transparent 72%);transform:rotate(8deg);opacity:.12;animation:beam-sweep-three 7s ease-in-out infinite alternate}
+    .ambient-glow{position:absolute;width:42vw;height:42vw;max-width:620px;max-height:620px;border-radius:50%;filter:blur(90px);opacity:.16}
+    .glow-gold{background:#d9b66c;left:-15%;top:-25%;animation:glow-drift 11s ease-in-out infinite alternate}
+    .glow-rose{background:#b85c86;right:-16%;bottom:-30%;animation:glow-drift 13s ease-in-out infinite alternate-reverse}
+    .glow-violet{background:#6258bb;width:28vw;height:28vw;left:38%;bottom:-28%;opacity:.13;animation:glow-drift 10s ease-in-out infinite alternate}
+    .party-particles{position:absolute;inset:0}
+    .party-particle{position:absolute;top:105%;width:4px;height:4px;border-radius:50%;background:#f4d99b;box-shadow:0 0 10px 2px #f4d99b88;opacity:0;animation:particle-rise linear infinite}
+    .party-particle:nth-child(3n){width:3px;height:3px;background:#f7b8cc;box-shadow:0 0 12px 2px #f7b8cc88}
+    .party-particle:nth-child(4n){width:2px;height:2px;background:#c5bbff;box-shadow:0 0 11px 2px #c5bbff99}
+    .disco-glint{position:absolute;left:50%;top:9%;width:170px;height:170px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff6d522 0 2%,transparent 3% 100%);opacity:.35;filter:blur(1px);animation:glint-pulse 3.5s ease-in-out infinite}
     .vip-ticket{width:min(760px,100%);position:relative;display:grid;grid-template-columns:1fr 150px;
       background:#f6f2e9;color:#101018;border:1px solid #d6ff3f;box-shadow:0 25px 90px #0009;transform:rotate(-1deg);
       animation:ticket-arrive .85s cubic-bezier(.2,.8,.2,1) both}
@@ -110,18 +152,74 @@
     .vip-enter:hover{transform:translateY(-3px);box-shadow:5px 5px 0 #ff6b9d}
     .vip-hint{font:10px "DM Mono",monospace;color:#777;margin:12px 0 0;letter-spacing:.04em}
     @keyframes ticket-arrive{from{opacity:0;transform:translateY(28px) rotate(-4deg)}to{opacity:1;transform:rotate(-1deg)}}
+    @keyframes beam-sweep-one{from{transform:rotate(17deg) translateX(-5vw)}to{transform:rotate(43deg) translateX(8vw)}}
+    @keyframes beam-sweep-two{from{transform:rotate(-42deg) translateX(7vw)}to{transform:rotate(-17deg) translateX(-7vw)}}
+    @keyframes beam-sweep-three{from{transform:rotate(-8deg) translateX(-8vw)}to{transform:rotate(23deg) translateX(8vw)}}
+    @keyframes glow-drift{from{transform:translate3d(-4vw,-2vh,0) scale(.9)}to{transform:translate3d(5vw,4vh,0) scale(1.12)}}
+    @keyframes particle-rise{0%{transform:translate3d(0,0,0) scale(.4);opacity:0}12%{opacity:.9}80%{opacity:.65}100%{transform:translate3d(var(--drift,30px),-120vh,0) scale(1.15);opacity:0}}
+    @keyframes glint-pulse{0%,100%{opacity:.18;transform:translateX(-50%) scale(.85)}50%{opacity:.55;transform:translateX(-50%) scale(1.12)}}
     @media(max-width:560px){.vip-ticket{grid-template-columns:1fr 82px}.vip-ticket:before,.vip-ticket:after{right:69px}
       .vip-main{padding:25px 20px}.vip-stub{padding:20px 8px}.vip-meta{gap:14px}.vip-title{margin-top:20px}}
-    @media(prefers-reduced-motion:reduce){.vip-ticket{animation:none}.vip-gate{transition:none}}
+
+    /* Mobile-first refinements and performance safeguards. */
+    .vip-gate{overflow-y:auto;overscroll-behavior:contain}
+    .vip-ticket{max-width:760px}
+    .details,.party{content-visibility:auto;contain-intrinsic-size:800px}
+    @media(max-width:700px){
+      body{font-size:15px}
+      .club-lights:before,.club-lights:after{filter:blur(12px);opacity:.45}
+      .laser{width:1px;filter:drop-shadow(0 0 4px var(--laser-color));opacity:.35}
+      .spotlight{filter:blur(10px);opacity:.07}
+      .club-glitter{box-shadow:0 0 4px 1px var(--glitter-color)}
+      .grain{opacity:.035}
+      .hero{min-height:auto;padding-top:120px;padding-bottom:100px}
+      h1{font-size:clamp(3.15rem,15vw,5.8rem);overflow-wrap:anywhere}
+      .sticker{top:18px;right:6vw;width:78px}
+      .sticker strong{font-size:1rem}
+      .sticker small{font-size:7px}
+      .info-grid,.wedding-grid{grid-template-columns:1fr}
+      .info{padding:22px;min-height:0}
+      .details h2{margin-bottom:36px}
+      .party .big{font-size:clamp(2.8rem,13vw,5rem)}
+      .vip-gate{padding:14px;align-items:center}
+      .vip-ticket{width:100%;grid-template-columns:minmax(0,1fr) 76px;transform:none}
+      .vip-main{min-width:0;padding:24px 17px}
+      .vip-title{font-size:clamp(2.35rem,11vw,4rem);overflow-wrap:anywhere}
+      .vip-sub{font-size:15px}
+      .vip-name{font-size:1.15rem}
+      .vip-meta{gap:12px;font-size:9px}
+      .vip-stub{padding:18px 6px}
+      .vip-ticket:before,.vip-ticket:after{right:63px}
+      .vip-enter{width:100%;min-height:46px;padding:13px 10px}
+      .vip-hint{text-align:center;line-height:1.5}
+    }
+    @media(max-width:380px){
+      .vip-ticket{grid-template-columns:minmax(0,1fr) 64px}
+      .vip-ticket:before,.vip-ticket:after{right:51px}
+      .vip-main{padding:21px 13px}
+      .vip-stub{padding:16px 4px}
+      .vip-title{font-size:2.25rem}
+      .vip-meta{display:grid;gap:10px}
+    }
+    @media(hover:none){.btn:hover,.vip-enter:hover{transform:none;box-shadow:none}}
+    @media(prefers-reduced-motion:reduce){
+      .club-lights:before,.club-lights:after,.laser,.spotlight,.club-glitter{animation:none!important}
+    }
+\n    @media(prefers-reduced-motion:reduce){.vip-ticket{animation:none}.vip-gate{transition:none}.light-beam,.ambient-glow,.party-particle,.disco-glint{animation:none!important}.party-particle{opacity:.25}}
 
   </style>
 </head>
 <body class="ticket-locked">
 
   <div class="vip-gate" id="vipGate" role="dialog" aria-modal="true" aria-label="Your VIP invitation">
+    <div class="vip-atmosphere" aria-hidden="true">
+      <div class="light-beam beam-one"></div><div class="light-beam beam-two"></div><div class="light-beam beam-three"></div>
+      <div class="ambient-glow glow-gold"></div><div class="ambient-glow glow-rose"></div><div class="ambient-glow glow-violet"></div>
+      <div class="party-particles" id="partyParticles"></div><div class="disco-glint"></div>
+    </div>
     <div class="vip-ticket">
       <div class="vip-main">
-        <div class="vip-kicker">Vyas &amp; Deeksha · Friends Edition</div>
+        <div class="vip-kicker">Vyas &amp; Deeksha</div>
         <div class="vip-title">You're on<br>the <em>list.</em></div>
         <div class="vip-sub">A little VIP pass to our forever party.</div>
         <div class="vip-name-wrap">
@@ -129,7 +227,7 @@
           <span class="vip-name" id="vipGuestName">Special Guest</span>
         </div>
         <div class="vip-meta">
-          <div>Admit <strong>ONE VIP</strong></div>
+          <div>Admit <strong>VIP</strong></div>
           <div>Date <strong>31 JAN 2027</strong></div>
           <div>Entry <strong>7:00 PM onwards</strong></div>
         </div>
@@ -146,8 +244,8 @@
     </div>
   </div>
 
-  <div class="grain"></div>
-  <header class="topline"><span>THE FRIENDS EDITION <b>✳</b></span><span>VYAS × DEEKSHA / 2027</span></header>
+  <div class="club-lights" id="clubLights" aria-hidden="true"></div>\n  <div class="grain"></div>
+  <header class="topline"><span>VYAS &amp; DEEKSHA <b>✳</b></span><span>VYAS × DEEKSHA / 2027</span></header>
 
   <main>
     <section class="hero">
@@ -198,6 +296,39 @@
   <footer class="footer"><span>Made with love, sent with excitement.</span><span>Raghu Vyas & Deeksha · 31.01.27</span></footer>
 
   <script>
+
+    // Build the full-page silent dance-floor lighting rig.
+    (function(){
+      const rig=document.getElementById('clubLights');
+      const colors=['#ff4fa5','#8b7cff','#36d9ff','#ffd166','#b8ff5c'];
+      for(let i=0;i<(window.matchMedia('(max-width: 700px)').matches ? 3 : 6);i++){
+        const beam=document.createElement('i');beam.className='laser';
+        beam.style.setProperty('--x',(5+i*11)+'%');
+        beam.style.setProperty('--angle',(-18+Math.random()*36)+'deg');
+        beam.style.setProperty('--laser-color',colors[i%colors.length]);
+        beam.style.setProperty('--duration',(4.5+Math.random()*5)+'s');
+        beam.style.setProperty('--delay',(-Math.random()*8)+'s');
+        rig.appendChild(beam);
+      }
+      for(let i=0;i<(window.matchMedia('(max-width: 700px)').matches ? 2 : 4);i++){
+        const spot=document.createElement('i');spot.className='spotlight';
+        spot.style.setProperty('--x',(i*23-5)+'%');
+        spot.style.setProperty('--spot-color',colors[(i+1)%colors.length]+'66');
+        spot.style.setProperty('--duration',(6+Math.random()*5)+'s');
+        spot.style.setProperty('--delay',(-Math.random()*8)+'s');
+        rig.appendChild(spot);
+      }
+      for(let i=0;i<(window.matchMedia('(max-width: 700px)').matches ? 12 : 24);i++){
+        const glint=document.createElement('i');glint.className='club-glitter';
+        glint.style.setProperty('--x',Math.random()*100+'%');
+        glint.style.setProperty('--y',Math.random()*100+'%');
+        glint.style.setProperty('--glitter-color',colors[i%colors.length]);
+        glint.style.setProperty('--duration',(2+Math.random()*4)+'s');
+        glint.style.setProperty('--delay',(-Math.random()*6)+'s');
+        rig.appendChild(glint);
+      }
+    })();
+
     // Reveal sections as they enter the screen.
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -208,23 +339,6 @@
       });
     }, {threshold: 0.12});
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // A small burst of confetti when the page opens.
-    function confettiBurst(count=42) {
-      const colors = ['#d6ff3f','#ff6b9d','#7b7cff','#f6f2e9'];
-      for (let i=0;i<count;i++) {
-        const piece=document.createElement('i');
-        piece.className='confetti';
-        piece.style.left=Math.random()*100+'vw';
-        piece.style.background=colors[Math.floor(Math.random()*colors.length)];
-        piece.style.animationDuration=(3+Math.random()*3)+'s';
-        piece.style.animationDelay=(Math.random()*.8)+'s';
-        piece.style.transform=`rotate(${Math.random()*180}deg)`;
-        document.body.appendChild(piece);
-        setTimeout(()=>piece.remove(),7000);
-      }
-    }
-    window.addEventListener('load',()=>setTimeout(()=>confettiBurst(),250));
 
     // Reveal the wedding ceremony date only when the guest asks to see it.
     document.getElementById('weddingRevealBtn').addEventListener('click', () => {
@@ -263,12 +377,34 @@
       const nameDisplay=document.getElementById('vipGuestName');
       const params=new URLSearchParams(window.location.search);
       const suppliedName=(params.get('name')||params.get('guest')||'').trim();
-      // The guest name is read from the personalised URL and displayed as text only.
-      // textContent prevents URL content from being interpreted as HTML.
+      // Guest name remains fixed text on the original VIP ticket.
       nameDisplay.textContent=suppliedName || 'Special Guest';
+
+      // Silent floating champagne, rose and violet particles behind the ticket.
+      const particleField=document.getElementById('partyParticles');
+      for(let i=0;i<(window.matchMedia('(max-width: 700px)').matches ? 16 : 30);i++){
+        const particle=document.createElement('i');
+        particle.className='party-particle';
+        particle.style.left=(Math.random()*100)+'%';
+        particle.style.animationDuration=(7+Math.random()*10)+'s';
+        particle.style.animationDelay=(-Math.random()*16)+'s';
+        particle.style.setProperty('--drift',((Math.random()-.5)*180)+'px');
+        particleField.appendChild(particle);
+      }
+
+      // Short silent sparkle burst as the guest enters the original V1 invitation.
+      function entranceSparkle(){
+        const colors=['#e8c77b','#f7b8cc','#c5bbff','#fff2d2'];
+        for(let i=0;i<(window.matchMedia('(max-width: 700px)').matches ? 24 : 40);i++){
+          const bit=document.createElement('i');bit.className='confetti';
+          bit.style.left=(Math.random()*100)+'vw';bit.style.background=colors[Math.floor(Math.random()*colors.length)];
+          bit.style.width=(3+Math.random()*5)+'px';bit.style.height=(5+Math.random()*9)+'px';
+          bit.style.animationDuration=(2.2+Math.random()*2.4)+'s';bit.style.animationDelay=(Math.random()*.35)+'s';
+          document.body.appendChild(bit);window.setTimeout(()=>bit.remove(),5200);
+        }
+      }
       document.getElementById('vipEnter').addEventListener('click',()=>{
-        gate.classList.add('is-hidden');
-        document.body.classList.remove('ticket-locked');
+        entranceSparkle();gate.classList.add('is-hidden');document.body.classList.remove('ticket-locked');
         window.setTimeout(()=>gate.remove(),700);
       });
     })();

@@ -38,14 +38,22 @@
     .details h2{font-size:clamp(2.8rem,7vw,6.7rem);line-height:.9;letter-spacing:-.08em;margin:20px 0 55px;max-width:850px}
     .details h2 em{font-family:"Playfair Display",serif;color:#f05a8a}
     .info-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:1px;background:#d8d3c8;border:1px solid #d8d3c8}
+    .wedding-grid{grid-template-columns:1fr 1fr;margin-bottom:18px}
+    .event-label{font:10px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#777;margin:0 0 10px}
     .info{background:var(--paper);padding:28px;min-height:160px}
     .info label{display:block;font:10px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#777;margin-bottom:18px}
     .info strong{font-size:clamp(1.15rem,2vw,1.8rem);letter-spacing:-.05em;line-height:1.1;display:block}
     .info p{font-size:13px;color:#777;margin:9px 0 0;line-height:1.5}
     .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:1px solid var(--ink);padding:15px 20px;font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;transition:.25s;cursor:pointer}
-    .btn.primary{background:var(--ink);color:var(--paper)}
-    .btn:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--pink)}
+    .wedding-reveal-panel{margin-top:30px;animation:ceremony-in .55s ease both}
+    .wedding-reveal-panel[hidden]{display:none}
+    @keyframes ceremony-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:1px solid #344f70;padding:15px 20px;font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s,box-shadow .25s;cursor:pointer}
+    .btn.primary{background:#101018;color:#f6f2e9;border-color:#101018}
+    .btn.calendar,.btn.directions{background:transparent;color:#101018;border-color:#101018}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary:hover{background:#30303a;border-color:#30303a;box-shadow:4px 4px 0 #d8d3c8}
+    .btn.calendar:hover,.btn.directions:hover{background:#101018;color:#f6f2e9;box-shadow:4px 4px 0 #d8d3c8}
     .party{padding:100px 7vw 90px;text-align:center;position:relative;overflow:hidden}
     .party .big{font-size:clamp(3rem,9vw,8rem);font-weight:900;line-height:.86;letter-spacing:-.09em;margin:25px auto;max-width:1000px}
     .party .big span{color:var(--lime)}
@@ -159,15 +167,23 @@
       <div class="orb two"></div>
       <div class="section-tag reveal">01 / The when & where</div>
       <h2 class="reveal">One night.<br>All our <em>people.</em></h2>
+      <p class="event-label reveal">The reception</p>
       <div class="info-grid reveal">
         <div class="info"><label>The date</label><strong>Sunday<br>31 January 2027</strong><p>Keep the day free.</p></div>
         <div class="info"><label>The time</label><strong>7:00 PM<br>onwards</strong><p>Come ready to celebrate.</p></div>
         <div class="info"><label>The place</label><strong>Illam Hospitality<br>& Banquets</strong><p>Sholinganallur, Chennai</p></div>
       </div>
+      <div class="wedding-reveal-panel" id="weddingReveal" hidden>
+        <p class="event-label">The wedding ceremony</p>
+        <div class="info-grid wedding-grid">
+          <div class="info"><label>The date</label><strong>Monday<br>1 February 2027</strong><p>The day we tie the knot.</p></div>
+          <div class="info"><label>Muhurtham</label><strong>9:00 AM – 10:00 AM</strong><p>Our wedding ceremony.</p></div>
+        </div>
+      </div>
       <div class="actions reveal">
-        <a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Illam+Hospitality+%26+Banquets+Sholinganallur+Chennai">Get directions ↗</a>
-        <button class="btn" id="rsvp">Send a little “I’m in” ↗</button>
-        <button class="btn" id="calendar">Add to calendar +</button>
+        <button class="btn primary" id="weddingRevealBtn" type="button" aria-expanded="false" aria-controls="weddingReveal">Reveal wedding date ↗</button>
+        <button class="btn calendar" id="calendar">Add to calendar +</button>
+        <a class="btn directions" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Illam+Hospitality+%26+Banquets+Sholinganallur+Chennai">Get directions ↗</a>
       </div>
     </section>
 
@@ -210,18 +226,16 @@
     }
     window.addEventListener('load',()=>setTimeout(()=>confettiBurst(),250));
 
-    // RSVP shares a ready-made message; no phone number or form backend required.
-    document.getElementById('rsvp').addEventListener('click', async () => {
-      const message = "Vyas & Deeksha — I'm in! See you on 31 January 2027 🎉";
-      if (navigator.share) {
-        try { await navigator.share({title:"Vyas & Deeksha — Reception",text:message}); } catch(e) {}
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(message);
-        const button=document.getElementById('rsvp');
-        button.textContent="Copied! Send it to us ↗";
-        setTimeout(()=>button.textContent='Send a little “I’m in” ↗',2200);
-      } else {
-        window.location.href='mailto:?subject='+encodeURIComponent('Vyas & Deeksha — RSVP')+'&body='+encodeURIComponent(message);
+    // Reveal the wedding ceremony date only when the guest asks to see it.
+    document.getElementById('weddingRevealBtn').addEventListener('click', () => {
+      const panel = document.getElementById('weddingReveal');
+      const button = document.getElementById('weddingRevealBtn');
+      const isOpening = panel.hidden;
+      panel.hidden = !isOpening;
+      button.setAttribute('aria-expanded', String(isOpening));
+      button.textContent = isOpening ? 'Hide wedding date ↑' : 'Reveal wedding date ↗';
+      if (isOpening) {
+        window.setTimeout(() => panel.scrollIntoView({behavior:'smooth', block:'center'}), 80);
       }
     });
 

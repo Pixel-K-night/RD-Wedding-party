@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="A little celebration for our forever. Join Raghu Vyas & Deeksha on 31 January 2027.">
+  <title>Forever, but make it a party — Vyas & Deeksha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#101018;--paper:#f6f2e9;--lime:#d6ff3f;--pink:#ff6b9d;--blue:#7b7cff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:var(--paper);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    a{color:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+    .topline{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#aaa}
+    .topline b{color:var(--lime);font-weight:500}
+    .hero{min-height:calc(100svh - 60px);padding:7vh 7vw 8vh;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}
+    .eyebrow{font:12px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--lime)}
+    h1{font-size:clamp(3.5rem,10.8vw,10rem);line-height:.88;letter-spacing:-.085em;margin:28px 0 22px;max-width:1100px;font-weight:900}
+    h1 .script{font-family:"Playfair Display",serif;font-weight:600;font-style:italic;color:var(--pink);letter-spacing:-.07em}
+    .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:22px;max-width:1100px}
+    .names{font-size:clamp(1.1rem,2.2vw,1.8rem);font-weight:700;letter-spacing:-.04em}
+    .names span{color:var(--lime);font-family:"Playfair Display",serif;font-style:italic}
+    .note{max-width:290px;color:#aaa;font-size:13px;line-height:1.6}
+    .sticker{position:absolute;right:12%;top:17%;width:clamp(100px,15vw,190px);aspect-ratio:1;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(12deg);box-shadow:0 0 70px #d6ff3f22;animation:float 5s ease-in-out infinite}
+    .sticker strong{font-size:clamp(1.1rem,2.3vw,2rem);line-height:.95;letter-spacing:-.07em}
+    .sticker small{font:9px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
+    .spark{position:absolute;color:var(--pink);font-size:30px;animation:twinkle 2.5s ease-in-out infinite}
+    .s1{right:36%;top:29%}.s2{right:8%;bottom:20%;color:var(--lime);animation-delay:1s}
+    .scroll{position:absolute;bottom:25px;left:7vw;font:10px "DM Mono",monospace;letter-spacing:.2em;color:#777;text-transform:uppercase}
+    .details{background:var(--paper);color:var(--ink);padding:100px 7vw;position:relative}
+    .section-tag{font:11px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#777}
+    .details h2{font-size:clamp(2.8rem,7vw,6.7rem);line-height:.9;letter-spacing:-.08em;margin:20px 0 55px;max-width:850px}
+    .details h2 em{font-family:"Playfair Display",serif;color:#f05a8a}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:1px;background:#d8d3c8;border:1px solid #d8d3c8}
+    .info{background:var(--paper);padding:28px;min-height:160px}
+    .info label{display:block;font:10px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#777;margin-bottom:18px}
+    .info strong{font-size:clamp(1.15rem,2vw,1.8rem);letter-spacing:-.05em;line-height:1.1;display:block}
+    .info p{font-size:13px;color:#777;margin:9px 0 0;line-height:1.5}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:1px solid var(--ink);padding:15px 20px;font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;transition:.25s;cursor:pointer}
+    .btn.primary{background:var(--ink);color:var(--paper)}
+    .btn:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--pink)}
+    .party{padding:100px 7vw 90px;text-align:center;position:relative;overflow:hidden}
+    .party .big{font-size:clamp(3rem,9vw,8rem);font-weight:900;line-height:.86;letter-spacing:-.09em;margin:25px auto;max-width:1000px}
+    .party .big span{color:var(--lime)}
+    .party p{color:#aaa;max-width:440px;margin:25px auto;line-height:1.7;font-size:14px}
+    .footer{border-top:1px solid #292933;padding:22px 7vw;display:flex;justify-content:space-between;gap:20px;color:#777;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+    .orb{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.14;pointer-events:none;background:var(--blue);right:-100px;top:10%}
+    .orb.two{background:var(--pink);left:-140px;right:auto;top:50%}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .confetti{position:fixed;top:-12px;width:7px;height:12px;z-index:8;pointer-events:none;animation:fall linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-15px) rotate(5deg)}}
+    @keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.25) rotate(35deg);opacity:1}}
+    @media(max-width:700px){
+      .topline{padding:18px 6vw;font-size:9px}.hero{padding:10vh 6vw 12vh;min-height:90svh}
+      h1{font-size:clamp(3.6rem,17vw,7rem);margin-top:36px}.sticker{right:7%;top:8%;width:100px}
+      .hero-bottom{display:block}.note{margin-top:18px}.scroll{left:6vw}
+      .details{padding:75px 6vw}.info-grid{grid-template-columns:1fr}.info{min-height:unset;padding:23px}
+      .party{padding:80px 6vw}.footer{padding:20px 6vw;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+  
+    /* VIP ticket intro — the original V1 page below remains unchanged. */
+    body.ticket-locked{overflow:hidden}
+    .vip-gate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:
+      radial-gradient(circle at 15% 15%,#7b7cff22,transparent 28%),
+      radial-gradient(circle at 85% 85%,#ff6b9d22,transparent 30%),#101018;transition:opacity .65s ease,visibility .65s ease}
+    .vip-gate.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .vip-ticket{width:min(760px,100%);position:relative;display:grid;grid-template-columns:1fr 150px;
+      background:#f6f2e9;color:#101018;border:1px solid #d6ff3f;box-shadow:0 25px 90px #0009;transform:rotate(-1deg);
+      animation:ticket-arrive .85s cubic-bezier(.2,.8,.2,1) both}
+    .vip-ticket:before,.vip-ticket:after{content:"";position:absolute;right:137px;width:26px;height:26px;border-radius:50%;background:#101018;z-index:2}
+    .vip-ticket:before{top:-13px}.vip-ticket:after{bottom:-13px}
+    .vip-main{padding:clamp(25px,5vw,48px);position:relative;overflow:hidden}
+    .vip-kicker,.vip-stub-label{font:10px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+    .vip-kicker{color:#686879}
+    .vip-title{font-size:clamp(2.2rem,7vw,4.8rem);line-height:.9;letter-spacing:-.085em;font-weight:900;margin:25px 0 12px}
+    .vip-title em{font-family:"Playfair Display",serif;color:#f05a8a}
+    .vip-sub{font:italic 17px "Playfair Display",serif;color:#626274}
+    .vip-name-wrap{margin-top:32px;border-top:1px solid #d6d1c7;padding-top:18px}
+    .vip-name-label{display:block;font:9px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#777;margin-bottom:8px}
+    .vip-name{width:100%;border:0;border-bottom:1px solid #aaa69e;background:transparent;color:#101018;
+      font:700 clamp(1.15rem,3vw,1.7rem) "DM Sans",sans-serif;padding:5px 0 9px;outline:none}
+    .vip-name:focus{border-color:#7b7cff}
+    .vip-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:23px;font:10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#686879}
+    .vip-meta strong{display:block;color:#101018;font:700 14px "DM Sans",sans-serif;letter-spacing:0;margin-top:5px}
+    .vip-stub{border-left:1px dashed #b7b1a6;background:#e9e4d9;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+      padding:26px 15px;text-align:center}
+    .vip-stub-label{color:#6b6a70;writing-mode:vertical-rl;transform:rotate(180deg)}
+    .vip-star{font-size:36px;color:#7b7cff}
+    .vip-number{font:10px "DM Mono",monospace;letter-spacing:.12em;color:#666}
+    .vip-bars{height:42px;width:100%;max-width:90px;background:repeating-linear-gradient(90deg,#101018 0 2px,transparent 2px 5px);opacity:.8}
+    .vip-enter{margin-top:25px;border:0;background:#d6ff3f;color:#101018;padding:14px 20px;
+      font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .vip-enter:hover{transform:translateY(-3px);box-shadow:5px 5px 0 #ff6b9d}
+    .vip-hint{font:10px "DM Mono",monospace;color:#777;margin:12px 0 0;letter-spacing:.04em}
+    @keyframes ticket-arrive{from{opacity:0;transform:translateY(28px) rotate(-4deg)}to{opacity:1;transform:rotate(-1deg)}}
+    @media(max-width:560px){.vip-ticket{grid-template-columns:1fr 82px}.vip-ticket:before,.vip-ticket:after{right:69px}
+      .vip-main{padding:25px 20px}.vip-stub{padding:20px 8px}.vip-meta{gap:14px}.vip-title{margin-top:20px}}
+    @media(prefers-reduced-motion:reduce){.vip-ticket{animation:none}.vip-gate{transition:none}}
+
+  </style>
+</head>
+<body class="ticket-locked">
+
+  <div class="vip-gate" id="vipGate" role="dialog" aria-modal="true" aria-label="Your VIP invitation">
+    <div class="vip-ticket">
+      <div class="vip-main">
+        <div class="vip-kicker">Vyas &amp; Deeksha · Friends Edition</div>
+        <div class="vip-title">You're on<br>the <em>list.</em></div>
+        <div class="vip-sub">A little VIP pass to our forever party.</div>
+        <div class="vip-name-wrap">
+          <label class="vip-name-label" for="vipGuestName">This ticket belongs to</label>
+          <input class="vip-name" id="vipGuestName" type="text" maxlength="48" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="vip-meta">
+          <div>Admit <strong>ONE VIP</strong></div>
+          <div>Date <strong>31 JAN 2027</strong></div>
+          <div>Entry <strong>7:00 PM onwards</strong></div>
+        </div>
+        <button class="vip-enter" id="vipEnter" type="button">Enter the celebration ↗</button>
+        <p class="vip-hint">Your invitation is waiting inside.</p>
+      </div>
+      <div class="vip-stub">
+        <div class="vip-stub-label">Official celebration pass</div>
+        <div class="vip-star">✳</div>
+        <div class="vip-number">VIP · 31.01.27</div>
+        <div class="vip-bars" aria-hidden="true"></div>
+        <div class="vip-number">V × D</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grain"></div>
+  <header class="topline"><span>THE FRIENDS EDITION <b>✳</b></span><span>VYAS × DEEKSHA / 2027</span></header>
+
+  <main>
+    <section class="hero">
+      <div class="orb"></div>
+      <div class="eyebrow">A very important social announcement</div>
+      <h1>We're throwing<br>a party for<br>our <span class="script">forever!</span></h1>
+      <div class="sticker"><div><small>Save the date</small><br><strong>31<br>JAN</strong><br><small>2027 · Sunday</small></div></div>
+      <span class="spark s1">✳</span><span class="spark s2">✦</span>
+      <div class="hero-bottom">
+        <div class="names">Raghu Vyas <span>&</span> Deeksha</div>
+        <div class="note">The vows are happening. The celebrations are happening. And obviously, you’re on the guest list.</div>
+      </div>
+      <div class="scroll">Scroll for the good stuff ↓</div>
+    </section>
+
+    <section class="details">
+      <div class="orb two"></div>
+      <div class="section-tag reveal">01 / The when & where</div>
+      <h2 class="reveal">One night.<br>All our <em>people.</em></h2>
+      <div class="info-grid reveal">
+        <div class="info"><label>The date</label><strong>Sunday<br>31 January 2027</strong><p>Keep the day free.</p></div>
+        <div class="info"><label>The time</label><strong>7:00 PM<br>onwards</strong><p>Come ready to celebrate.</p></div>
+        <div class="info"><label>The place</label><strong>Illam Hospitality<br>& Banquets</strong><p>Sholinganallur, Chennai</p></div>
+      </div>
+      <div class="actions reveal">
+        <a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Illam+Hospitality+%26+Banquets+Sholinganallur+Chennai">Get directions ↗</a>
+        <button class="btn" id="rsvp">Send a little “I’m in” ↗</button>
+        <button class="btn" id="calendar">Add to calendar +</button>
+      </div>
+    </section>
+
+    <section class="party">
+      <div class="section-tag reveal">02 / The only agenda</div>
+      <div class="big reveal">Good people.<br><span>Great music.</span><br>Forever stories.</div>
+      <p class="reveal">No formalities. No long speeches (we’ll try). Just our favourite people, a little dancing, a lot of laughter, and one very big reason to celebrate.</p>
+      <div class="reveal" style="font:11px 'DM Mono',monospace;letter-spacing:.16em;color:var(--lime);text-transform:uppercase">You bring the energy. We’ll bring the forever.</div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>Made with love, sent with excitement.</span><span>Raghu Vyas & Deeksha · 31.01.27</span></footer>
+
+  <script>
+    // Reveal sections as they enter the screen.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // A small burst of confetti when the page opens.
+    function confettiBurst(count=42) {
+      const colors = ['#d6ff3f','#ff6b9d','#7b7cff','#f6f2e9'];
+      for (let i=0;i<count;i++) {
+        const piece=document.createElement('i');
+        piece.className='confetti';
+        piece.style.left=Math.random()*100+'vw';
+        piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+        piece.style.animationDuration=(3+Math.random()*3)+'s';
+        piece.style.animationDelay=(Math.random()*.8)+'s';
+        piece.style.transform=`rotate(${Math.random()*180}deg)`;
+        document.body.appendChild(piece);
+        setTimeout(()=>piece.remove(),7000);
+      }
+    }
+    window.addEventListener('load',()=>setTimeout(()=>confettiBurst(),250));
+
+    // RSVP shares a ready-made message; no phone number or form backend required.
+    document.getElementById('rsvp').addEventListener('click', async () => {
+      const message = "Vyas & Deeksha — I'm in! See you on 31 January 2027 🎉";
+      if (navigator.share) {
+        try { await navigator.share({title:"Vyas & Deeksha — Reception",text:message}); } catch(e) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(message);
+        const button=document.getElementById('rsvp');
+        button.textContent="Copied! Send it to us ↗";
+        setTimeout(()=>button.textContent='Send a little “I’m in” ↗',2200);
+      } else {
+        window.location.href='mailto:?subject='+encodeURIComponent('Vyas & Deeksha — RSVP')+'&body='+encodeURIComponent(message);
+      }
+    });
+
+    // Build and download a calendar event in the visitor's browser.
+    document.getElementById('calendar').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vyas and Deeksha//Friends Reception//EN',
+        'BEGIN:VEVENT','UID:vyas-deeksha-reception-20270131@invite',
+        'DTSTAMP:20261130T000000Z','DTSTART:20270131T133000Z',
+        'SUMMARY:Vyas & Deeksha — Reception',
+        'LOCATION:Illam Hospitality & Banquets\\, Sholinganallur\\, Chennai',
+        'DESCRIPTION:We’re throwing a party for our forever!',
+        'END:VEVENT','END:VCALENDAR'
+      ].join('\r\n');
+      const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='Vyas-Deeksha-Reception.ics';a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+
+  <script>
+    (function(){
+      const gate=document.getElementById('vipGate');
+      const nameInput=document.getElementById('vipGuestName');
+      const params=new URLSearchParams(window.location.search);
+      const suppliedName=(params.get('name')||params.get('guest')||'').trim();
+      if(suppliedName) nameInput.value=suppliedName;
+      document.getElementById('vipEnter').addEventListener('click',()=>{
+        const guestName=nameInput.value.trim();
+        if(!guestName){nameInput.focus();nameInput.placeholder='Please enter your name';return;}
+        gate.classList.add('is-hidden');
+        document.body.classList.remove('ticket-locked');
+        window.setTimeout(()=>gate.remove(),700);
+      });
+      nameInput.addEventListener('keydown',event=>{
+        if(event.key==='Enter') document.getElementById('vipEnter').click();
+      });
+    })();
+  </script>
+
+</body>
+</html>

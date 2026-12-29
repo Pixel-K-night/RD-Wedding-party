@@ -87,9 +87,8 @@
     .vip-sub{font:italic 17px "Playfair Display",serif;color:#626274}
     .vip-name-wrap{margin-top:32px;border-top:1px solid #d6d1c7;padding-top:18px}
     .vip-name-label{display:block;font:9px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#777;margin-bottom:8px}
-    .vip-name{width:100%;border:0;border-bottom:1px solid #aaa69e;background:transparent;color:#101018;
-      font:700 clamp(1.15rem,3vw,1.7rem) "DM Sans",sans-serif;padding:5px 0 9px;outline:none}
-    .vip-name:focus{border-color:#7b7cff}
+    .vip-name{display:block;width:100%;border-bottom:1px solid #aaa69e;background:transparent;color:#101018;
+      font:700 clamp(1.15rem,3vw,1.7rem) "DM Sans",sans-serif;padding:5px 0 9px;overflow-wrap:anywhere}
     .vip-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:23px;font:10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#686879}
     .vip-meta strong{display:block;color:#101018;font:700 14px "DM Sans",sans-serif;letter-spacing:0;margin-top:5px}
     .vip-stub{border-left:1px dashed #b7b1a6;background:#e9e4d9;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
@@ -118,8 +117,8 @@
         <div class="vip-title">You're on<br>the <em>list.</em></div>
         <div class="vip-sub">A little VIP pass to our forever party.</div>
         <div class="vip-name-wrap">
-          <label class="vip-name-label" for="vipGuestName">This ticket belongs to</label>
-          <input class="vip-name" id="vipGuestName" type="text" maxlength="48" autocomplete="name" placeholder="Your name">
+          <span class="vip-name-label">This ticket belongs to</span>
+          <span class="vip-name" id="vipGuestName">Special Guest</span>
         </div>
         <div class="vip-meta">
           <div>Admit <strong>ONE VIP</strong></div>
@@ -247,19 +246,16 @@
   <script>
     (function(){
       const gate=document.getElementById('vipGate');
-      const nameInput=document.getElementById('vipGuestName');
+      const nameDisplay=document.getElementById('vipGuestName');
       const params=new URLSearchParams(window.location.search);
       const suppliedName=(params.get('name')||params.get('guest')||'').trim();
-      if(suppliedName) nameInput.value=suppliedName;
+      // The guest name is read from the personalised URL and displayed as text only.
+      // textContent prevents URL content from being interpreted as HTML.
+      nameDisplay.textContent=suppliedName || 'Special Guest';
       document.getElementById('vipEnter').addEventListener('click',()=>{
-        const guestName=nameInput.value.trim();
-        if(!guestName){nameInput.focus();nameInput.placeholder='Please enter your name';return;}
         gate.classList.add('is-hidden');
         document.body.classList.remove('ticket-locked');
         window.setTimeout(()=>gate.remove(),700);
-      });
-      nameInput.addEventListener('keydown',event=>{
-        if(event.key==='Enter') document.getElementById('vipEnter').click();
       });
     })();
   </script>

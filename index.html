@@ -51,13 +51,7 @@
     .sticker{position:absolute;right:12%;top:17%;width:clamp(100px,15vw,190px);aspect-ratio:1;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(12deg);box-shadow:0 0 70px #d6ff3f22;animation:float 5s ease-in-out infinite}
     .sticker strong{font-size:clamp(1.1rem,2.3vw,2rem);line-height:.95;letter-spacing:-.07em}
     .sticker small{font:9px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
-
-    .spark{position:absolute;color:var(--pink);width:30px;height:30px;animation:twinkle 2.5s ease-in-out infinite}
-    .spark-icon{display:block;width:100%;height:100%;fill:currentColor}
-    .topline b{display:inline-flex;vertical-align:middle;width:9px;height:9px;color:var(--lime)}
-    .vip-star{display:grid;place-items:center}
-    .vip-star .spark-icon{width:1em;height:1em}
-
+    .spark{position:absolute;color:var(--pink);font-size:30px;animation:twinkle 2.5s ease-in-out infinite}
     .s1{right:36%;top:29%}.s2{right:8%;bottom:20%;color:var(--lime);animation-delay:1s}
     .scroll{position:absolute;bottom:25px;left:7vw;font:10px "DM Mono",monospace;letter-spacing:.2em;color:#777;text-transform:uppercase}
     .details{background:var(--paper);color:var(--ink);padding:100px 7vw;position:relative}
@@ -166,121 +160,6 @@
     @keyframes glint-pulse{0%,100%{opacity:.18;transform:translateX(-50%) scale(.85)}50%{opacity:.55;transform:translateX(-50%) scale(1.12)}}
     @media(max-width:560px){.vip-ticket{grid-template-columns:1fr 82px}.vip-ticket:before,.vip-ticket:after{right:69px}
       .vip-main{padding:25px 20px}.vip-stub{padding:20px 8px}.vip-meta{gap:14px}.vip-title{margin-top:20px}}
-
-    /* Mobile-first refinements: preserve the ticket look without squeezing it. */
-    @media(max-width:600px){
-      html,body{width:100%;min-width:0}
-      .vip-gate{
-        padding:16px 12px;
-        overflow-y:auto;
-        align-items:center;
-        justify-items:center;
-        min-height:100svh;
-        min-height:100dvh;
-      }
-      .vip-ticket{
-        width:min(100%,440px);
-        max-width:100%;
-        grid-template-columns:minmax(0,1fr);
-        transform:none;
-        margin:auto;
-        animation:ticket-arrive-mobile .7s cubic-bezier(.2,.8,.2,1) both;
-      }
-      .vip-ticket:before,.vip-ticket:after{display:none}
-      .vip-main{
-        min-width:0;
-        padding:clamp(22px,6vw,30px) clamp(18px,6vw,26px) 22px;
-      }
-      .vip-kicker{font-size:9px;letter-spacing:.17em}
-      .vip-title{
-        font-size:clamp(3.05rem,13.5vw,4.25rem);
-        line-height:.88;
-        margin:22px 0 12px;
-        overflow-wrap:normal;
-      }
-      .vip-sub{font-size:clamp(15px,4vw,17px);line-height:1.35}
-      .vip-name-wrap{margin-top:25px;padding-top:15px}
-      .vip-name-label{font-size:8px}
-      .vip-name{font-size:clamp(1.15rem,5vw,1.5rem)}
-      .vip-meta{
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:14px 12px;
-        margin-top:20px;
-        font-size:9px;
-      }
-      .vip-meta strong{font-size:13px;line-height:1.25}
-      .vip-meta>div:last-child{grid-column:1/-1}
-      .vip-enter{width:100%;min-height:48px;margin-top:22px;padding:14px 12px}
-      .vip-hint{text-align:center;font-size:9px;line-height:1.5}
-      .vip-stub{
-        min-height:64px;
-        border-left:0;
-        border-top:1px dashed #b7b1a6;
-        padding:12px 18px;
-        display:grid;
-        grid-template-columns:1fr auto 1fr;
-        gap:10px;
-        align-items:center;
-        justify-items:center;
-      }
-      .vip-stub-label{
-        writing-mode:initial;
-        transform:none;
-        font-size:8px;
-        letter-spacing:.12em;
-        text-align:left;
-        justify-self:start;
-      }
-      .vip-star{font-size:25px}
-      .vip-number{font-size:8px;white-space:nowrap}
-      .vip-bars{display:none}
-      .vip-stub .vip-number:last-child{display:none}
-      .vip-gate .light-beam{min-width:100px;opacity:.14}
-      .ambient-glow{filter:blur(65px)}
-      .party-particle{width:3px;height:3px}
-      .topline{gap:10px;font-size:8px;letter-spacing:.1em}
-      .topline span:last-child{text-align:right}
-
-      .hero{min-height:88svh;padding-top:132px}
-      .eyebrow{max-width:75%;font-size:10px;line-height:1.55}
-      .hero h1{max-width:100%;font-size:clamp(3rem,14.5vw,5.4rem);margin-top:30px}
-
-      h1{font-size:clamp(3.15rem,15vw,5.8rem);overflow-wrap:normal}
-
-      .sticker{
-        width:82px;right:clamp(14px,5vw,24px);top:22px;
-        transform:none;z-index:2;box-shadow:0 0 32px #d6ff3f30;
-      }
-      .sticker strong{font-size:1.25rem;line-height:.92;letter-spacing:-.04em}
-      .sticker small{font-size:6.5px;letter-spacing:.09em}
-      .spark{width:22px;height:22px}
-      .s1{right:36%;top:33%}.s2{right:8%;bottom:18%}
-
-      .details h2{font-size:clamp(2.7rem,12vw,4.6rem)}
-      .info-grid,.wedding-grid{grid-template-columns:1fr}
-      .actions .btn{width:100%}
-      .party .big{font-size:clamp(3rem,14vw,5.5rem)}
-      .footer{font-size:8px;line-height:1.6}
-    }
-    @media(max-width:360px){
-      .vip-gate{padding:10px 8px}
-      .vip-main{padding:20px 16px}
-
-      .vip-title{font-size:2.9rem}
-      .sticker{width:76px;right:12px;top:18px}
-      .hero{padding-top:122px}
-      .eyebrow{max-width:72%}
-
-      .vip-meta{grid-template-columns:1fr 1fr}
-      .vip-meta strong{font-size:12px}
-      .topline{font-size:7px}
-    }
-    @keyframes ticket-arrive-mobile{
-      from{opacity:0;transform:translateY(22px) scale(.98)}
-      to{opacity:1;transform:translateY(0) scale(1)}
-    }
-
     @media(prefers-reduced-motion:reduce){.vip-ticket{animation:none}.vip-gate{transition:none}.light-beam,.ambient-glow,.party-particle,.disco-glint{animation:none!important}.party-particle{opacity:.25}}
 
   </style>
@@ -312,7 +191,7 @@
       </div>
       <div class="vip-stub">
         <div class="vip-stub-label">Official celebration pass</div>
-        <div class="vip-star"><svg class="spark-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 59 37 91 18 68 47 98 58 64 62 76 95 50 72 24 95 36 62 2 58 32 47 9 18 41 37Z" fill="currentColor"/></svg></div>
+        <div class="vip-star">✳</div>
         <div class="vip-number">VIP · 31.01.27</div>
         <div class="vip-bars" aria-hidden="true"></div>
         <div class="vip-number">V × D</div>
@@ -320,9 +199,8 @@
     </div>
   </div>
 
-  <div class="club-lights" id="clubLights" aria-hidden="true"></div>
-  <div class="grain"></div>
-  <header class="topline"><span>VYAS &amp; DEEKSHA <b><svg class="spark-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 59 37 91 18 68 47 98 58 64 62 76 95 50 72 24 95 36 62 2 58 32 47 9 18 41 37Z" fill="currentColor"/></svg></b></span><span>VYAS × DEEKSHA / 2027</span></header>
+  <div class="club-lights" id="clubLights" aria-hidden="true"></div>\n  <div class="grain"></div>
+  <header class="topline"><span>VYAS &amp; DEEKSHA <b>✳</b></span><span>VYAS × DEEKSHA / 2027</span></header>
 
   <main>
     <section class="hero">
@@ -330,7 +208,7 @@
       <div class="eyebrow">A very important social announcement</div>
       <h1>We're throwing<br>a party for<br>our <span class="script">forever!</span></h1>
       <div class="sticker"><div><small>Save the date</small><br><strong>31<br>JAN</strong><br><small>2027 · Sunday</small></div></div>
-      <span class="spark s1"><svg class="spark-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 59 37 91 18 68 47 98 58 64 62 76 95 50 72 24 95 36 62 2 58 32 47 9 18 41 37Z" fill="currentColor"/></svg></span><span class="spark s2"><svg class="spark-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 59 37 91 18 68 47 98 58 64 62 76 95 50 72 24 95 36 62 2 58 32 47 9 18 41 37Z" fill="currentColor"/></svg></span>
+      <span class="spark s1">✳</span><span class="spark s2">✦</span>
       <div class="hero-bottom">
         <div class="names">Raghu Vyas <span>&</span> Deeksha</div>
         <div class="note">The vows are happening. The celebrations are happening. And obviously, you’re on the guest list.</div>

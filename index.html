@@ -177,7 +177,23 @@
       .vip-main{padding:25px 20px}.vip-stub{padding:20px 8px}.vip-meta{gap:14px}.vip-title{margin-top:20px}}
     @media(prefers-reduced-motion:reduce){.vip-ticket{animation:none}.vip-gate{transition:none}.light-beam,.ambient-glow,.party-particle,.disco-glint{animation:none!important}.party-particle{opacity:.25}}
 
-  </style>
+  
+    /* Mobile alignment: line up the lime announcement with the main headline. */
+    @media (max-width:700px){
+      .hero .eyebrow{
+        display:block;
+        width:100%;
+        max-width:calc(100% - 8px);
+        font-size:clamp(10px,2.8vw,12px);
+        line-height:1.8;
+        letter-spacing:.16em;
+        text-align:left;
+        margin-left:0;
+        padding-left:0;
+      }
+      .hero .eyebrow:before{display:none}
+    }
+</style>
 </head>
 <body class="ticket-locked">
 
